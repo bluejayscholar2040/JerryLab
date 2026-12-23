@@ -1,2 +1,56 @@
-# JerryLab
-A hands-on IT and networking lab focused on network diagnostics, SSH, Linux, system administration, and AI-assisted technical troubleshooting.
+
+# JerryLab — IT & Networking Lab
+
+## Overview
+JerryLab is an independent, hands-on technical lab dedicated to developing practical skills in IT support, computer networking, system administration, and AI-assisted troubleshooting.
+
+## Technical Environment
+- macOS Monterey
+- Intel-based iMac with 16 GB RAM
+- Android with Termux
+- Zsh and Bash
+- Eero networking environment
+
+## Tools and Technologies
+- SSH
+- Nmap
+- Python
+- Ping
+- Traceroute
+- Dig
+- ARP
+- Ifconfig
+- MacPorts
+
+## Completed Projects
+
+### 1. Network Diagnostics
+- Identified network interfaces and default gateways.
+- Tested local and external network connectivity.
+- Performed DNS resolution tests.
+- Analyzed traceroute results and network latency.
+
+### 2. Cross-Platform Remote Access
+- Configured SSH connectivity between Android and macOS.
+- Established remote terminal access using Termux.
+- Verified host authentication and secure connectivity.
+
+### 3. Mobile Networking Environment
+- Configured an Android terminal environment.
+- Installed networking and diagnostic utilities.
+- Performed command-line connectivity tests.
+
+## Current Learning Objectives
+- CompTIA Network+ N10-009
+- OSI and TCP/IP models
+- IPv4 addressing and subnetting
+- Network security
+- Python automation
+- System administration
+
+## AI-Assisted Methodology
+AI tools are used to support technical research, troubleshooting, documentation, and independent learning. Solutions are tested and evaluated through hands-on exercises.
+
+## Author
+Jerry Williams
+IT Support | Networking | AI-Assisted Technology
