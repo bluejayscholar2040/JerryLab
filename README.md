@@ -32,7 +32,7 @@ JerryLab is an independent, hands-on technical lab dedicated to developing pract
 - Performed DNS resolution tests.
 - Analyzed traceroute results and network latency.
 
-### 2. Cross-Platform Remote Access
+### 2. [SSH Remote Access & Cross-Platform Administration](./SSH-Lab/README.md)
 - Configured SSH connectivity between Android and macOS.
 - Established remote terminal access using Termux.
 - Verified host authentication and secure connectivity.
