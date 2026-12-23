@@ -1,0 +1,85 @@
+
+# SSH Remote Access & Cross-Platform Administration
+
+## Project Objective
+Establish remote terminal access between an Android
+device and a macOS workstation using Secure Shell (SSH)
+over a local network.
+
+## Lab Environment
+- Intel-based iMac
+- macOS Monterey 12.7.6
+- Android smartphone
+- Termux terminal emulator
+- OpenSSH
+- Local wireless network
+
+## Network Architecture
+
+Android (SSH Client)
+        |
+        | Encrypted SSH Connection
+        |
+Local Network
+        |
+        |
+iMac (SSH Server)
+
+## Implementation
+
+### 1. Mobile Terminal Configuration
+Installed Termux and OpenSSH on an Android device
+to establish a mobile command-line environment.
+
+### 2. SSH Connection
+Initiated a remote connection to the macOS workstation
+using the following command:
+
+    ssh username@host-ip-address
+
+Actual usernames and network addresses have been
+withheld for privacy.
+
+### 3. Host Authentication
+Reviewed the server's ED25519 host key fingerprint
+presented during the initial connection and accepted
+the host key.
+
+### 4. User Authentication
+Authenticated using the authorized macOS user account
+and successfully established a remote terminal session.
+
+## Test Results
+
+| Test | Result |
+|---|---|
+| SSH server connectivity | Successful |
+| Host key acceptance | Successful |
+| User authentication | Successful |
+| Remote terminal access | Successful |
+| Cross-platform communication | Successful |
+
+## Security Considerations
+- SSH provides encrypted remote communication.
+- Host key fingerprints should be independently verified.
+- Passwords and private keys should never be published.
+- Key-based authentication is a future improvement.
+- The OpenSSH client reported a warning regarding
+  the negotiated key exchange not being post-quantum.
+
+## Skills Demonstrated
+- Remote system administration
+- SSH connectivity and authentication
+- Client-server architecture
+- Network security fundamentals
+- Android and macOS interoperability
+- Command-line operations
+- Technical documentation
+
+## AI-Assisted Methodology
+AI tools supported technical research, configuration,
+troubleshooting, and documentation. The SSH connection
+was established manually using personal lab equipment.
+
+## Author
+Jerry Williams
