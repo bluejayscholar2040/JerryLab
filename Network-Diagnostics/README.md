@@ -1,5 +1,5 @@
-
-# Network Diagnostics & Troubleshooting
+### 1. [Network Diagnostics & Troubleshooting](./Network-Diagnostics/README.md)
+[View Technical Test Results](./Network-Diagnostics/test-results-2026-12-22.md) 
 
 ## Project Objective
 Perform systematic network diagnostics to identify network configuration, verify connectivity, test DNS resolution, and analyze packet routing.
