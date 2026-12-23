@@ -37,7 +37,8 @@ JerryLab is an independent, hands-on technical lab dedicated to developing pract
 - Established remote terminal access using Termux.
 - Verified host authentication and secure connectivity.
 
-### 3. Mobile Networking Environment
+### 3. [Mobile Networking Environment](./Mobile-Networking/README.md)
+[View Mobile Networking Test Results](./Mobile-Networking/test-results-2026-12-23.md)
 - Configured an Android terminal environment.
 - Installed networking and diagnostic utilities.
 - Performed command-line connectivity tests.
