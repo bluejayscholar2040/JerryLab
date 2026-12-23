@@ -43,6 +43,17 @@ JerryLab is an independent, hands-on technical lab dedicated to developing pract
 - Installed networking and diagnostic utilities.
 - Performed command-line connectivity tests.
 
+
+### 4. [Python Network Automation](./Python-Automation/README.md)
+
+- Developed and tested an AI-assisted Python diagnostic tool.
+- Automated ICMP connectivity and DNS resolution tests.
+- Implemented error handling and automated report generation.
+- Successfully tested the program on Android using Termux.
+
+[View Python Source Code](./Python-Automation/network_diagnostics.py)
+
+
 ## Current Learning Objectives
 - CompTIA Network+ N10-009
 - OSI and TCP/IP models
