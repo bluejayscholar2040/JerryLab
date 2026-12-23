@@ -1,6 +1,8 @@
 
 # JerryLab — IT & Networking Lab
+### 1. [Network Diagnostics & Troubleshooting](./Network-Diagnostics/README.md)
 
+[View Technical Test Results](./Network-Diagnostics/test-results-2026-12-22.md)
 ## Overview
 JerryLab is an independent, hands-on technical lab dedicated to developing practical skills in IT support, computer networking, system administration, and AI-assisted troubleshooting.
 
