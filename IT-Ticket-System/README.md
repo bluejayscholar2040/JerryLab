@@ -1,5 +1,9 @@
 # JerryLab Service Desk v2.0
 
+## Application Preview
+
+![JerryLab Service Desk Dashboard](dashboard-preview.png)
+
 ## Overview
 
 A full-stack IT support and incident management
