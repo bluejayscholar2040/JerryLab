@@ -53,6 +53,13 @@ JerryLab is an independent, hands-on technical lab dedicated to developing pract
 
 [View Python Source Code](./Python-Automation/network_diagnostics.py)
 
+### 5. [IT Support Ticket Management System](./IT-Ticket-System/README.md)
+
+- Developed a Python and SQLite help desk application.
+- Implemented ticket creation, searching, and status updates.
+- Automated incident analytics and performance reporting.
+- Tested database functionality and user input validation.
+- Built an interactive command-line interface.
 
 ## Current Learning Objectives
 - CompTIA Network+ N10-009
