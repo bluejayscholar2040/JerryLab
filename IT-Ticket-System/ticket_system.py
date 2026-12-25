@@ -109,6 +109,7 @@ def update_ticket_status(ticket_id, status):
         print(f"Ticket #{ticket_id} updated to {status}.")
     else:
         print(f"Ticket #{ticket_id} not found.")
+    return updated
 
 def generate_report():
     with sqlite3.connect(DB_NAME) as connection:

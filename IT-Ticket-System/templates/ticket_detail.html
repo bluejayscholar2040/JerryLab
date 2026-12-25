@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ticket #{{ ticket.id }} | JerryLab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>JerryLab Service Desk</h1>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <form action="{{ url_for("logout") }}" method="POST">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit">Sign Out</button>
+        </form>
+        </header>
+
+<main>
+    <section class="card">
+        <h2>Ticket #{{ ticket.id }} — {{ ticket.title }}</h2>
+        <p>{{ ticket.description }}</p>
+        <p>Priority: {{ ticket.priority }}</p>
+        <p>Status: {{ ticket.status }}</p>
+        <p>Created: {{ ticket.created_at }} UTC</p>
+    </section>
+
+    <h2>Add Technician Note</h2>
+
+    <section class="card">
+        <form action="{{ url_for('add_note', ticket_id=ticket.id) }}"
+              method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="note_type">Note Type</label>
+            <select name="note_type" id="note_type">
+                <option>Work Note</option>
+                <option>Resolution Note</option>
+            </select>
+
+            <label for="note">Troubleshooting Details</label>
+            <textarea name="note" id="note" rows="5"
+                      maxlength="2000" required></textarea>
+
+            <button type="submit">Save Note</button>
+        </form>
+    </section>
+
+    <h2>Activity History</h2>
+
+    {% for note in notes %}
+    <section class="card" style="margin-bottom: 15px;">
+        <h3>{{ note.note_type }}</h3>
+        <p style="white-space: pre-wrap;">{{ note.note }}</p>
+        <small>{{ note.created_at }} UTC</small>
+    </section>
+    {% else %}
+        <p>No notes recorded.</p>
+    {% endfor %}
+</main>
+</body>
+</html>

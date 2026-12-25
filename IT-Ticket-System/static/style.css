@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #e2e8f0;
+}
+
+header {
+    background: #162235;
+    border-bottom: 1px solid #334155;
+    padding: 24px 5%;
+}
+
+header h1 {
+    color: #7dd3fc;
+    margin: 0;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: #162235;
+    padding: 22px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.card strong {
+    font-size: 36px;
+    color: #7dd3fc;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #162235;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px;
+    border-bottom: 1px solid #334155;
+}
+
+th {
+    color: #7dd3fc;
+}
+
+tr:hover {
+    background: #1e293b;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form input,
+form textarea,
+form select {
+    background: #0b1220;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    font: inherit;
+}
+
+button {
+    background: #7dd3fc;
+    color: #0b1220;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notice {
+    color: #86efac;
+}
+
+.error {
+    color: #fca5a5;
+}
+
+.stats {
+    margin-bottom: 24px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+#analytics {
+    margin-top: 30px;
+}
+
+.graph-track {
+    height: 22px;
+    background: #334155;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.graph-fill {
+    height: 100%;
+    border-radius: 6px;
+}
+
+.blue { background: #38bdf8; }
+.orange { background: #f59e0b; }
+.green { background: #22c55e; }
+.red { background: #ef4444; }
+
+.status-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.status-form button {
+    padding: 10px 16px;
+}
+
+.status-form select {
+    padding: 10px;
+}
+a { color: #7dd3fc; }

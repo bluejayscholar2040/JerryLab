@@ -1,67 +1,93 @@
-# JerryLab IT Support Ticket Management System
+# JerryLab Service Desk v2.0
 
-## Project Overview
+## Overview
 
-A Python and SQLite command-line application designed
-to simulate IT help desk incident management workflows.
+A full-stack IT support and incident management
+application developed using Python, Flask, SQLite,
+HTML, and CSS.
 
-## Technologies Used
+The project evolved from a command-line ticket
+management system into a browser-based service desk.
 
-- Python 3
-- SQLite
-- SQL
-- macOS Terminal
-- Git and GitHub
+## Features
 
-## Application Features
+- Technician authentication and session management
+- Password hashing and CSRF protection
+- Ticket creation, searching, and filtering
+- Priority and incident status management
+- Individual ticket detail pages
+- Troubleshooting and resolution notes
+- SQLite relational database storage
+- Dynamic analytics and performance graphs
+- Command-line reporting and management
 
-- Create IT support tickets
-- Assign incident priorities
-- View and search ticket records
-- Update ticket statuses
-- Record resolution timestamps
-- Calculate ticket resolution rates
-- Generate and export analytics reports
-- Validate user input
+## Local Installation
 
-## Installation and Usage
+Create and activate a virtual environment:
 
-Run the application from the project directory:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a local technician password:
+
+```bash
+python setup_account.py
+```
+
+Launch the local development server:
+
+```bash
+python -m flask --app app run --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000 in a browser.
+
+The default username is jerry. Use the password
+created during account setup.
+
+## Original Command-Line Application
 
 ```bash
 python3 main.py
 ```
 
-The SQLite database is automatically initialized.
-
-## Verified Test Results
-
-- Total sample tickets: 4
-- Open tickets: 1
-- In progress: 1
-- Resolved tickets: 2
-- Resolution rate: 50%
-
-All test records are simulated.
-
 ## Skills Demonstrated
 
-- Python software development
-- Relational database management
-- SQL queries and data aggregation
+- Full-stack software development
+- Database design and SQL
 - IT incident management
-- Data analytics and reporting
-- Software integration and testing
+- Data analytics and visualization
+- Authentication and basic web security
+- Application troubleshooting and testing
 - Technical documentation
 
 ## Development Methodology
 
-AI-assisted development was used to support learning,
-code implementation, troubleshooting, and documentation.
-The application was executed and tested in my local
-macOS development environment.
+AI-assisted development supported implementation,
+learning, troubleshooting, and documentation.
+The application was developed and tested locally
+using macOS.
+
+## Limitations
+
+This is a single-user educational project using
+simulated support incidents. It is intended for
+local development, not public production deployment.
+
+Private credentials and database contents are
+excluded from the repository.
 
 ## Author
 
 Jerry Williams
-JerryLab - IT and Technology Portfolio
+JerryLab IT and Technology Portfolio
+
+https://bluejayscholar2040.github.io/
