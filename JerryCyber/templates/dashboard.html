@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JerryCyber</title>
+<style>
+body {
+    background: #0b1220;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+h1, a {
+    color: #38bdf8;
+}
+.card {
+    background: #122033;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<p><a href="/reading">Reading Center</a></p>\n<p><a href="/analytics">View Analytics</a></p>
+<p><a href="/search">Search Vulnerabilities</a></p>
+<p><a href="/reading">View Daily Briefing</a></p>
+
+<h1>JerryCyber Intelligence</h1>
+
+<div class="card">
+    <h2>Total Vulnerabilities: {{ vulnerability_count }}</h2>
+    <h2>Total News Articles: {{ news_count }}</h2>
+</div>
+
+<h2>Latest Vulnerabilities</h2>
+
+{% for item in vulnerabilities %}
+<div class="card">
+    <h3>{{ item.cve_id }}</h3>
+    <p>{{ item.title }}</p>
+    <p>{{ item.vendor }}</p>
+    <details>
+        <summary>Recommended Action</summary>
+        <p>{{ item.recommended_action }}</p>
+    </details>
+</div>
+{% endfor %}
+
+<h2>Cybersecurity News</h2>
+
+{% for article in articles %}
+<div class="card">
+    <p>{{ article.source }}</p>
+    <h3>{{ article.title }}</h3>
+    {% if article.url.startswith(('https://', 'http://')) %}
+    
+<form action="/reading/change" method="post">
+<input type="hidden" name="token"
+       value="{{ reading_token }}">
+<input type="hidden" name="kind" value="article">
+<input type="hidden" name="key"
+       value="{{ article.url }}">
+<button name="action" value="open">Read Article</button>
+</form>
+
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>

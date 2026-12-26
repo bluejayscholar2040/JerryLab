@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JerryCyber Search</title>
+<style>
+body {
+    background: #0b1220;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+h1, a {
+    color: #38bdf8;
+}
+input, button {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+input {
+    width: 65%;
+    box-sizing: border-box;
+}
+button {
+    background: #38bdf8;
+    border: none;
+}
+.card {
+    background: #122033;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<a href="/">Back to Dashboard</a>
+
+<h1>JerryCyber Search</h1>
+
+<form action="/search" method="get">
+    <input name="q"
+           value="{{ keyword }}"
+           placeholder="Search vulnerabilities">
+    <button type="submit">Search</button>
+</form>
+
+{% if keyword %}
+<p>{{ results|length }} results shown (maximum 50).</p>
+{% endif %}
+
+{% for item in results %}
+<div class="card">
+    <h3>{{ item.cve_id }}</h3>
+    <p>{{ item.title }}</p>
+    <p>Vendor: {{ item.vendor }}</p>
+    <p>Product: {{ item.product }}</p>
+    <details>
+        <summary>Recommended Action</summary>
+        <p>{{ item.recommended_action }}</p>
+    </details>
+</div>
+{% endfor %}
+
+</body>
+</html>
