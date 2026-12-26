@@ -61,6 +61,24 @@ JerryLab is an independent, hands-on technical lab dedicated to developing pract
 - Tested database functionality and user input validation.
 - Built an interactive command-line interface.
 
+## Cybersecurity and Financial Intelligence Projects
+
+### 6. [JerryCyber - Cybersecurity Intelligence Platform](./JerryCyber/README.md)
+
+- Developed an AI-assisted Python, Flask, and SQLite application.
+- Integrated CISA vulnerability data and cybersecurity news feeds.
+- Implemented search, analytics, and intelligence reporting.
+- Developed reading progress tracking and mobile notifications.
+- Tested across Android Termux and macOS.
+
+### 7. [JerryMarket - Financial Intelligence Platform](./JerryMarket/README.md)
+
+- Developed a historical stock market monitoring prototype.
+- Integrated Alpha Vantage API and SQLite data storage.
+- Implemented price charts and moving averages.
+- Developed configurable alerts and economic news collection.
+- Implemented automated market report generation.
+
 ## Current Learning Objectives
 - CompTIA Network+ N10-009
 - OSI and TCP/IP models
