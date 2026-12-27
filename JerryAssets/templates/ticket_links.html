@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JerryAssets | Support Tickets</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin:0;
+    background:#0b1220;
+    color:#e2e8f0;
+    font:15px Arial,sans-serif;
+    line-height:1.5;
+}
+header {
+    padding:24px 5%;
+    background:#142033;
+    border-bottom:1px solid #334155;
+}
+h1,a { color:#7dd3fc; }
+main { max-width:1200px;margin:auto;padding:24px; }
+.card {
+    background:#142033;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+label { display:block;margin-bottom:14px; }
+select {
+    width:100%;
+    background:#0b1220;
+    color:#e2e8f0;
+    padding:12px;
+    border:1px solid #475569;
+    border-radius:8px;
+    font:inherit;
+}
+button {
+    padding:10px 16px;
+    background:#7dd3fc;
+    color:#0b1220;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.table-wrap { overflow-x:auto; }
+table { width:100%;border-collapse:collapse; }
+th,td {
+    padding:12px;
+    text-align:left;
+    border-bottom:1px solid #334155;
+}
+th { color:#7dd3fc; }
+.success { color:#86efac; }
+.error { color:#fca5a5; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Asset Support Tickets</h1>
+<a href="/">Inventory</a> |
+<a href="/maintenance">Maintenance</a> |
+<a href="http://127.0.0.1:8000/">Service Desk</a>
+</header>
+
+<main>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="{{ category }}">{{ message }}</p>
+{% endfor %}
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<section class="card">
+<h2>Link an Asset to a Ticket</h2>
+
+<form method="post" action="/ticket-links/add">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+
+<label>Equipment
+<select name="asset_id" required>
+{% for asset in assets %}
+<option value="{{ asset.id }}">
+{{ asset.asset_tag }} — {{ asset.model }}
+</option>
+{% endfor %}
+</select>
+</label>
+
+<label>Service Desk Ticket
+<select name="ticket_id" required>
+{% for ticket in tickets %}
+<option value="{{ ticket.id }}">
+#{{ ticket.id }} — {{ ticket.title }}
+</option>
+{% endfor %}
+</select>
+</label>
+
+<button type="submit" {% if not tickets or not assets %}disabled{% endif %}>
+Link Ticket
+</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Linked Support Tickets</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Equipment</th>
+<th>Ticket</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+
+{% for link in links %}
+{% set ticket = details.get(link.ticket_id) %}
+<tr>
+<td>{{ link.asset_tag }} — {{ link.model }}</td>
+<td>
+#{{ link.ticket_id }}
+{{ ticket.title if ticket else 'Ticket unavailable' }}
+</td>
+<td>{{ ticket.priority if ticket else '—' }}</td>
+<td>{{ ticket.status if ticket else '—' }}</td>
+<td>
+<form method="post" action="/ticket-links/remove">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="hidden" name="link_id" value="{{ link.id }}">
+<button type="submit">Unlink</button>
+</form>
+</td>
+</tr>
+
+{% else %}
+<tr><td colspan="5">No linked tickets yet.</td></tr>
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JerryAssets | IT Asset Management</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #0b1220;
+    color: #e2e8f0;
+    font: 15px Arial, sans-serif;
+    line-height: 1.5;
+}
+header {
+    background: #142033;
+    border-bottom: 1px solid #334155;
+    padding: 24px 5%;
+}
+header h1 { color: #7dd3fc; margin: 0; }
+header p { color: #94a3b8; margin: 4px 0; }
+main { max-width: 1500px; margin: auto; padding: 24px; }
+a { color: #7dd3fc; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 14px;
+}
+.card {
+    background: #142033;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.number { font-size: 32px; font-weight: bold; color: #7dd3fc; }
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 14px;
+}
+label { display: block; }
+input, select, textarea {
+    background: #0b1220;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 11px;
+    font: inherit;
+    width: 100%;
+    margin-top: 5px;
+}
+button {
+    background: #7dd3fc;
+    color: #0b1220;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #334155;
+}
+th { color: #7dd3fc; }
+.success { color: #86efac; }
+.error { color: #fca5a5; }
+.tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+.Available { background: #14532d; color: #bbf7d0; }
+.Assigned { background: #1e3a8a; color: #bfdbfe; }
+.Maintenance { background: #713f12; color: #fde68a; }
+.Retired { background: #374151; color: #d1d5db; }
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+@media(max-width:600px) {
+    .filters { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>JerryAssets</h1>
+    <p>IT Asset Management System</p>
+    <a href="http://127.0.0.1:8005/">JerryHub</a> | <a href="/maintenance">Maintenance &amp; Warranty</a>
+
+ | <a href="/export/inventory.csv">Export Inventory</a>
+ | <a href="/export/maintenance.csv">Export Maintenance</a>
+
+<form method="post" action="/logout" style="display:inline;">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button type="submit" style="margin:0;padding:7px 12px;">
+Sign Out
+</button>
+</form>
+ | <a href="/ticket-links">Support Tickets</a></header>
+
+<main>
+<div class="stats">
+    <div class="card">
+        Total Assets
+        <div class="number">{{ total }}</div>
+    </div>
+    {% for item in statuses %}
+    <div class="card">
+        {{ item }}
+        <div class="number">{{ counts.get(item, 0) }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="{{ category }}">{{ message }}</p>
+{% endfor %}
+
+<section class="card">
+    <h2>Equipment Inventory</h2>
+
+    <form class="filters" method="get">
+        <label>Search inventory
+            <input name="q" value="{{ q }}"
+                   placeholder="Asset tag, model or employee">
+        </label>
+
+        <label>Status
+            <select name="status">
+                <option value="">All statuses</option>
+                {% for item in statuses %}
+                <option value="{{ item }}"
+                    {% if status == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Asset Tag</th>
+                <th>Equipment</th>
+                <th>Department</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for asset in assets %}
+        <tr>
+            <td>{{ asset.asset_tag }}</td>
+            <td>
+                {{ asset.manufacturer or '' }} {{ asset.model or '' }}
+                <br>{{ asset.category }}
+            </td>
+            <td>{{ asset.department or '—' }}</td>
+            <td>{{ asset.assigned_to or '—' }}</td>
+            <td>
+                <span class="tag {{ asset.status }}">
+                    {{ asset.status }}
+                </span>
+            </td>
+            <td>
+                <a href="{{ url_for('dashboard', edit=asset.id) }}#asset-form">
+                    Edit
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No matching assets.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section class="card" id="asset-form">
+    <h2>{{ 'Edit Asset' if selected else 'Register New Asset' }}</h2>
+
+    <form method="post" action="{{ url_for('save_asset') }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <input type="hidden" name="id" value="{{ selected.id if selected else '' }}">
+
+        <div class="fields">
+        {% for field in fields %}
+        <label>
+            {{ field.replace('_', ' ').title() }}
+
+            {% if field == 'status' %}
+            <select name="status">
+                {% for item in statuses %}
+                <option value="{{ item }}"
+                    {% if selected and selected.status == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+
+            {% elif field == 'notes' %}
+            <textarea name="notes" rows="3" maxlength="4000">{{ selected[field] or '' if selected else '' }}</textarea>
+
+            {% else %}
+            <input name="{{ field }}"
+                type="{{ 'date' if field in ['purchase_date','warranty_expiration'] else 'text' }}"
+                maxlength="250"
+                value="{{ selected[field] or '' if selected else '' }}"
+                {% if field in ['asset_tag','category'] %}required{% endif %}>
+            {% endif %}
+
+        </label>
+        {% endfor %}
+        </div>
+
+        <button type="submit">Save Asset</button>
+
+        {% if selected %}
+        <a href="{{ url_for('dashboard') }}">Cancel</a>
+        {% endif %}
+    </form>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JerryAssets | Maintenance</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #0b1220;
+    color: #e2e8f0;
+    font: 15px Arial, sans-serif;
+    line-height: 1.5;
+}
+header {
+    background: #142033;
+    padding: 24px 5%;
+    border-bottom: 1px solid #334155;
+}
+h1, a { color: #7dd3fc; }
+main { max-width: 1300px; margin: auto; padding: 24px; }
+.card {
+    background: #142033;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+label { display: block; margin-bottom: 12px; }
+input, select, textarea {
+    display: block;
+    width: 100%;
+    background: #0b1220;
+    color: #e2e8f0;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    margin-top: 5px;
+    font: inherit;
+}
+button {
+    background: #7dd3fc;
+    color: #0b1220;
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+th { color: #7dd3fc; }
+.success { color: #86efac; }
+.expired { color: #fca5a5; }
+.soon { color: #fbbf24; }
+.muted { color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>JerryAssets Maintenance</h1>
+    <a href="/">Return to Equipment Inventory</a>
+
+ | <a href="/export/inventory.csv">Export Inventory</a>
+ | <a href="/export/maintenance.csv">Export Maintenance</a>
+
+<form method="post" action="/logout" style="display:inline;">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button type="submit" style="margin:0;padding:7px 12px;">
+Sign Out
+</button>
+</form>
+</header>
+
+<main>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="{{ category }}">{{ message }}</p>
+{% endfor %}
+
+<section class="card">
+<h2>Record Maintenance</h2>
+
+<form method="post" action="/maintenance/add">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+
+<label>Equipment
+<select name="asset_id" required>
+{% for asset in assets %}
+<option value="{{ asset.id }}">
+{{ asset.asset_tag }} — {{ asset.manufacturer }} {{ asset.model }}
+</option>
+{% endfor %}
+</select>
+</label>
+
+<label>Maintenance Date
+<input type="date" name="event_date" value="{{ today }}" required>
+</label>
+
+<label>Maintenance Type
+<select name="action">
+{% for event in events %}
+<option>{{ event }}</option>
+{% endfor %}
+</select>
+</label>
+
+<label>Technician
+<input name="technician" maxlength="250">
+</label>
+
+<label>Work Performed
+<textarea name="notes" rows="4" maxlength="4000" required></textarea>
+</label>
+
+<button type="submit">Save Maintenance Record</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Maintenance History</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Date</th>
+<th>Action</th>
+<th>Technician</th>
+<th>Work Performed</th>
+</tr>
+</thead>
+<tbody>
+
+{% for item in history %}
+<tr>
+<td>{{ item.asset_tag }}</td>
+<td>{{ item.event_date }}</td>
+<td>{{ item.action }}</td>
+<td>{{ item.technician or '—' }}</td>
+<td>{{ item.notes }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5">No maintenance history recorded.</td></tr>
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>Warranty Tracking</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Model</th>
+<th>Expiration</th>
+<th>Warranty Status</th>
+</tr>
+</thead>
+<tbody>
+
+{% for asset in assets %}
+<tr>
+<td>{{ asset.asset_tag }}</td>
+<td>{{ asset.model or '—' }}</td>
+<td>{{ asset.warranty_expiration or 'Not recorded' }}</td>
+
+<td class="{{ 'expired' if asset.warranty_status == 'Expired'
+else 'soon' if asset.warranty_status == 'Expiring soon'
+else 'success' if asset.warranty_status == 'Active'
+else 'muted' }}">
+{{ asset.warranty_status }}
+</td>
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</body>
+</html>
